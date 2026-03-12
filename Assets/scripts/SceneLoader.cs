@@ -7,4 +7,19 @@ public class SceneLoader : MonoBehaviour
     {
         SceneManager.LoadScene("SampleScene");
     }
+
+    public void LoadMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    public void LoadVictory()
+    {
+        SceneManager.LoadScene("Victory");
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
 }

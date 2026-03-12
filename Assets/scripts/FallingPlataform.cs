@@ -5,7 +5,7 @@ using System.Collections;
 public class FallingPlatform : MonoBehaviour
 {
     [Header("Timings")]
-    [SerializeField] private float delayBeforeFall = 0.5f;   // ajusta: 0.3 - 0.8 tipo Mario
+    [SerializeField] private float delayBeforeFall = 0.5f;
     [SerializeField] private float waitAtBottom = 0.75f;
 
     [Header("Fall Limit")]
@@ -14,11 +14,12 @@ public class FallingPlatform : MonoBehaviour
     [SerializeField] private float fallDistance = 20f;
 
     [Header("Foot detection")]
-    [SerializeField] private float footTolerance = 0.08f; // tolerancia (0.05 - 0.15)
+    [SerializeField] private float footTolerance = 0.08f;
 
     private Rigidbody rb;
     private Collider platformCol;
     private Vector3 startPos;
+    private Quaternion startRot;
     private bool triggered;
 
     private void Awake()
@@ -27,8 +28,8 @@ public class FallingPlatform : MonoBehaviour
         platformCol = GetComponent<Collider>();
 
         startPos = transform.position;
+        startRot = transform.rotation;
 
-        // Estado inicial
         rb.isKinematic = true;
         rb.useGravity = false;
         rb.linearVelocity = Vector3.zero;
@@ -44,22 +45,15 @@ public class FallingPlatform : MonoBehaviour
     {
         if (triggered) return;
 
-        // Asegura tag en root
         Transform playerRoot = collision.transform.root;
         if (!playerRoot.CompareTag("Player")) return;
 
-        // Collider real del objeto que chocó (normalmente el CapsuleCollider)
         Collider playerCol = collision.collider;
         if (playerCol == null) return;
 
-        // Punto MÁS BAJO del collider del player
         float playerBottomY = playerCol.bounds.min.y;
-
-        // Punto MÁS ALTO de la plataforma
         float platformTopY = platformCol.bounds.max.y;
 
-        // SOLO si el player viene desde arriba (pisando):
-        // bottom del player debe estar por encima (o casi encima) del top de la plataforma
         if (playerBottomY >= platformTopY - footTolerance)
         {
             triggered = true;
@@ -79,7 +73,6 @@ public class FallingPlatform : MonoBehaviour
         while (rb.position.y > targetY)
             yield return null;
 
-        // parar abajo
         rb.useGravity = false;
         rb.isKinematic = true;
         rb.linearVelocity = Vector3.zero;
@@ -91,10 +84,18 @@ public class FallingPlatform : MonoBehaviour
 
         yield return new WaitForSeconds(waitAtBottom);
 
-        // reset
-        rb.position = startPos;
+        ResetPlatform();
+    }
+
+    private void ResetPlatform()
+    {
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
+        rb.useGravity = false;
+        rb.isKinematic = true;
+
+        transform.position = startPos;
+        transform.rotation = startRot;
 
         triggered = false;
     }
