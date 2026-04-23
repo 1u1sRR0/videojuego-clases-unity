@@ -8,12 +8,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 2002baf34e3cc2545ba36d3b37a5e890
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/Scenes/Victory.unity
     guid: 6cfcca2b313d61e4d8aa5c4daead5578
+  - enabled: 1
+    path: Assets/Victory.unity
+    guid: f31cfd6e947dc404c8eebf0b4169137e
+  - enabled: 1
+    path: Assets/MainScene.unity
+    guid: 393ee0eb090765141aff9bd71a78d2d0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

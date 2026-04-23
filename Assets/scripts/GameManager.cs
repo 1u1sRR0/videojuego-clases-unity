@@ -6,17 +6,23 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    [Header("Coleccionables")]
     private int coins = 0;
 
+    [Header("Vidas")]
     [SerializeField] private int initialLives = 3;
     private int lives;
 
-    private PlayerController player;
+    [Header("Escenas")]
+    [SerializeField] private string victorySceneName = "Victory";
+
+    private PlayerControllerFPS player;
+    private bool gameEnded = false;
 
     public Action<int> OnCoinsChanged;
     public Action<int> OnLivesChanged;
 
-    void Awake()
+    private void Awake()
     {
         if (Instance == null)
         {
@@ -31,11 +37,38 @@ public class GameManager : MonoBehaviour
         lives = initialLives;
     }
 
-    void Start()
+    private void Start()
     {
-        player = FindFirstObjectByType<PlayerController>();
+        player = FindFirstObjectByType<PlayerControllerFPS>();
+
         OnCoinsChanged?.Invoke(coins);
         OnLivesChanged?.Invoke(lives);
+    }
+
+    private void Update()
+    {
+        if (gameEnded) return;
+
+        CheckVictory();
+    }
+
+    private void CheckVictory()
+    {
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+        string enemyNames = "";
+        foreach (GameObject enemy in enemies)
+        {
+            enemyNames += enemy.name + " | ";
+        }
+
+        Debug.Log("Enemigos vivos: " + enemies.Length + " -> " + enemyNames);
+
+        if (enemies.Length == 0)
+        {
+            gameEnded = true;
+            SceneManager.LoadScene(victorySceneName);
+        }
     }
 
     public void AddCoin()
@@ -46,6 +79,8 @@ public class GameManager : MonoBehaviour
 
     public void LoseLife()
     {
+        if (gameEnded) return;
+
         lives--;
         OnLivesChanged?.Invoke(lives);
 
@@ -58,6 +93,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            gameEnded = true;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }

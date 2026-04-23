@@ -1,24 +1,23 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public class UIUpdater : MonoBehaviour
 {
-    public TextMeshProUGUI coinsText;
-    public TextMeshProUGUI livesText;
+    [SerializeField] private Health playerHealth;
+    [SerializeField] private TextMeshProUGUI playerLifeText;
+    [SerializeField] private TextMeshProUGUI enemiesCountText;
 
-    void Start()
+    private void Update()
     {
-        GameManager.Instance.OnCoinsChanged += UpdateCoins;
-        GameManager.Instance.OnLivesChanged += UpdateLives;
-    }
+        if (playerHealth != null && playerLifeText != null)
+        {
+            playerLifeText.text = "Vida: " + playerHealth.CurrentLife;
+        }
 
-    void UpdateCoins(int coins)
-    {
-        coinsText.text = "Coins: " + coins;
-    }
-
-    void UpdateLives(int lives)
-    {
-        livesText.text = "Lives: " + lives;
+        if (enemiesCountText != null)
+        {
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+            enemiesCountText.text = "Enemigos: " + enemies.Length;
+        }
     }
 }
